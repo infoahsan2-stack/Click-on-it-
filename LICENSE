@@ -1,24 +1,224 @@
-This is free and unencumbered software released into the public domain.
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Landing — Rajabaji style</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#04120f;
+      --accent:#2fe04a;
+      --neon:#8aff00;
+      --pink:#c94cff;
+      --glass: rgba(255,255,255,0.04);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Montserrat', system-ui,Segoe UI, Roboto, Arial;
+      background: linear-gradient(180deg,#000814 0%, #04120f 60%);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
 
-Anyone is free to copy, modify, publish, use, compile, sell, or
-distribute this software, either in source code form or as a compiled
-binary, for any purpose, commercial or non-commercial, and by any
-means.
+    /* container */
+    .wrap{
+      max-width:420px;
+      margin:0 auto;
+      padding:18px;
+    }
 
-In jurisdictions that recognize copyright laws, the author or authors
-of this software dedicate any and all copyright interest in the
-software to the public domain. We make this dedication for the benefit
-of the public at large and to the detriment of our heirs and
-successors. We intend this dedication to be an overt act of
-relinquishment in perpetuity of all present and future rights to this
-software under copyright law.
+    /* header */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      text-decoration:none;
+      color:var(--accent);
+    }
+    .logo .mark{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#0b8e3a,#00d36a);
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:#03110a;
+      font-size:22px;
+    }
+    .lang{font-size:14px;opacity:.9}
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
-OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
+    /* hero image area (use your own image by replacing background-image) */
+    .hero{
+      border-radius:14px;
+      padding:18px;
+      background:
+        radial-gradient(ellipse at center, rgba(255,255,255,0.02), transparent 40%),
+        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder') center/cover no-repeat,
+        linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.6));
+      position:relative;
+      overflow:hidden;
+      min-height:210px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+    }
+    .hero .badge{
+      position:absolute;left:16px;top:16px;background:linear-gradient(90deg,#1a8a40,#65f06b);padding:8px 12px;border-radius:999px;font-weight:700;color:#03110a;
+      box-shadow:0 6px 18px rgba(0,0,0,0.6);
+    }
+    .hero .title{
+      font-size:34px;font-weight:800;letter-spacing:1px;background:linear-gradient(90deg,#fff,#ddd);-webkit-background-clip:text;background-clip:text;color:transparent;
+      margin:0 0 8px;
+      text-align:center;
+      width:100%;
+    }
 
-For more information, please refer to <https://unlicense.org>
+    /* promo strip */
+    .promo{
+      margin-top:12px;
+      background:linear-gradient(90deg, rgba(10,10,10,0.5), rgba(20,20,20,0.35));
+      padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+    }
+    .promo .left{font-weight:700;font-size:15px}
+    .promo .claim{
+      background:linear-gradient(90deg,#18a64d,#00f36a);
+      padding:8px 12px;border-radius:10px;color:#03110a;font-weight:800;text-decoration:none;
+      box-shadow:0 6px 18px rgba(0,0,0,0.6);
+    }
+
+    /* buttons */
+    .buttons{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+    .btn{
+      display:block;text-align:center;padding:16px;border-radius:14px;text-decoration:none;font-weight:800;font-size:18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .btn.download{
+      background:linear-gradient(90deg,#b9ff70, #27df42);
+      color:#03210a;
+      border:2px solid rgba(255,255,255,0.02);
+      text-transform:uppercase;
+    }
+    .btn.play{
+      background:linear-gradient(90deg,#c94cff,#8b2aff);
+      color:#fff;
+      text-transform:uppercase;
+    }
+
+    /* floating claim button */
+    .floating-claim{
+      position:fixed;
+      right:14px;
+      bottom:86px;
+      width:74px;height:74px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;font-weight:800;
+      background:linear-gradient(180deg,#19a64d,#00f36a);
+      color:#03110a;text-decoration:none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      border:4px solid rgba(0,0,0,0.25);
+      z-index:40;
+    }
+    .floating-claim small{display:block;font-size:11px;opacity:.9;text-align:center}
+
+    /* support icons row */
+    .support{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:18px;opacity:.9}
+    .support i{font-size:18px}
+
+    /* footer banner */
+    footer{margin-top:22px;padding:14px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;gap:10px;align-items:center}
+    footer .logo-sm{width:48px;height:48px;border-radius:10px;background:#072315;display:flex;align-items:center;justify-content:center}
+    footer .text{flex:1}
+    footer .cta{padding:8px 10px;border-radius:8px;background:#0b8e3a;color:#03110a;font-weight:800;text-decoration:none}
+
+    /* responsive tweaks */
+    @media (min-width:520px){
+      .wrap{max-width:520px}
+      .hero{min-height:260px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <!-- Logo linking to first link (you provided). Change href if needed -->
+      <a class="logo" href="https://www.effectivegatecpm.com/ysk9vqq7fv?key=095a0b6b40b7f3b38486fe4ce02c2fd0" target="_blank" rel="noopener">
+        <div class="mark">R</div>
+        <div>
+          <div style="font-weight:800;font-size:15px;color:var(--accent)">rajabaji</div>
+          <div class="lang" style="color:#cfefd2;font-size:12px">Your most trusted online casino</div>
+        </div>
+      </a>
+
+      <div style="text-align:right">
+        <div style="font-size:12px;color:#9bdcac">BN</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" role="img" aria-label="Hero banner">
+        <div class="badge">CRAZY TIME</div>
+        <h1 class="title">Crazy Time — Big Wins</h1>
+      </section>
+
+      <div class="promo" style="margin-top:12px;">
+        <div class="left">100% WELCOME BONUS</div>
+        <!-- CLAIM NOW button (links to the second link you gave) -->
+        <a class="claim" href="https://www.effectivegatecpm.com/s86pscji?key=dfeafba810049868f683d6b909d7a93e" target="_blank" rel="noopener">CLAIM NOW</a>
+      </div>
+
+      <div class="buttons">
+        <!-- DOWNLOAD button - currently points to a local anchor. Change href to whatever you want. -->
+        <a class="btn download" href="#" onclick="window.location.href='#download';return false;" role="button">DOWNLOAD — BEST MOBILE APP</a>
+
+        <!-- PLAY NOW button linking to the first link (you gave) -->
+        <a class="btn play" href="https://www.effectivegatecpm.com/ysk9vqq7fv?key=095a0b6b40b7f3b38486fe4ce02c2fd0" target="_blank" rel="noopener">PLAY NOW — BEST GAMING WEBSITE</a>
+      </div>
+
+      <div class="support">
+        <div>Support:</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:18px">🍏</span>
+          <span style="font-size:18px">🟦</span>
+          <span style="font-size:18px">🤖</span>
+        </div>
+      </div>
+
+    </main>
+
+    <footer>
+      <div class="logo-sm">R</div>
+      <div class="text">
+        <div style="font-weight:700">THE FUTURE OF GAMING IS HERE</div>
+        <div style="font-size:13px;opacity:.9">Get unlimited daily rollover cashback</div>
+      </div>
+      <!-- small CTA linking also to the claim link -->
+      <a class="cta" href="https://www.effectivegatecpm.com/s86pscji?key=dfeafba810049868f683d6b909d7a93e" target="_blank" rel="noopener">CLAIM</a>
+    </footer>
+  </div>
+
+  <!-- floating circular claim button (visible over content) -->
+  <a class="floating-claim" href="https://www.effectivegatecpm.com/s86pscji?key=dfeafba810049868f683d6b909d7a93e" target="_blank" rel="noopener" aria-label="Claim now">
+    <div style="text-align:center">
+      <div style="font-size:13px">CLAIM</div>
+      <small style="display:block">NOW</small>
+    </div>
+  </a>
+
+  <!-- small script: smooth scroll for download anchor (demo) -->
+  <script>
+    document.querySelectorAll('a[href="#download"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        alert('Download link placeholder — replace with your APK / store link.');
+        // if you have an APK or store link, set window.location.href = 'https://yourdownloadlink.example';
+      });
+    });
+  </script>
+</body>
+</html>
